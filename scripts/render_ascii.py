@@ -47,7 +47,7 @@ def main():
     draw.text((59, 388), "Agents. Documents. Business systems.", font=mono(17), fill=MUTED)
     draw.line((48, 474, 1232, 474), fill="#d3d4cb")
     draw.ellipse((58, 499, 67, 508), fill=ACCENT)
-    draw.text((80, 495), "OPEN TO PFE / FEB 2027 / 6 MONTHS", font=mono(15), fill=ACCENT)
+    draw.text((80, 495), "AI AGENTS / MULTIMODAL RAG / MCP", font=mono(15), fill=ACCENT)
     draw.text((1224, 495), "DATA  >  CONTEXT  >  ACTION", font=mono(15), fill=MUTED, anchor="ra")
     draw.text((664, 88), "[ 01 / CONTINUOUS CURIOSITY ]", font=mono(12), fill=MUTED)
     draw.text((1222, 443), "ASCII STUDY / SATURN", font=mono(12), fill=MUTED, anchor="ra")
