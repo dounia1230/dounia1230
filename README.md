@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ascii-hero-still.png" />
-  <img src="./assets/ascii-hero.gif" width="100%" alt="Dounia Ouakil — AI and Data Science. A rotating 3D ring rendered entirely in ASCII characters. Open to a six-month PFE internship from February 2027." />
+  <img src="./assets/ascii-hero.gif" width="100%" alt="Dounia Ouakil — AI and Data Science. Animated ASCII Saturn with a shaded planet and tilted rings. Open to a six-month PFE internship from February 2027." />
 </picture>
 
 # Dounia Ouakil

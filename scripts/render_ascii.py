@@ -1,4 +1,4 @@
-"""Render the profile's ASCII torus with Pillow and NumPy.
+"""Render the profile's animated ASCII Saturn with Pillow and NumPy.
 
 Run: python scripts/render_ascii.py
 Optional font paths: PROFILE_SANS_FONT and PROFILE_MONO_FONT.
@@ -50,12 +50,19 @@ def main():
     draw.text((80, 495), "OPEN TO PFE / FEB 2027 / 6 MONTHS", font=mono(15), fill=ACCENT)
     draw.text((1224, 495), "DATA  >  CONTEXT  >  ACTION", font=mono(15), fill=MUTED, anchor="ra")
     draw.text((664, 88), "[ 01 / CONTINUOUS CURIOSITY ]", font=mono(12), fill=MUTED)
-    draw.text((1222, 443), "ASCII STUDY / TORUS", font=mono(12), fill=MUTED, anchor="ra")
+    draw.text((1222, 443), "ASCII STUDY / SATURN", font=mono(12), fill=MUTED, anchor="ra")
 
-    # Sample the surface; normals determine glyph density and ink shade.
-    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 360, endpoint=False), np.linspace(0, 2 * np.pi, 100, endpoint=False))
-    points = np.stack(((1.65 + .64 * np.cos(v)) * np.cos(u), (1.65 + .64 * np.cos(v)) * np.sin(u), .64 * np.sin(v)), axis=-1).reshape(-1, 3)
-    normals = np.stack((np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v)), axis=-1).reshape(-1, 3)
+    # An oblate planet and separate concentric rings share a 3D depth buffer.
+    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 320, endpoint=False), np.linspace(0, np.pi, 120))
+    planet = np.stack((np.sin(v) * np.cos(u), np.sin(v) * np.sin(u), .91 * np.cos(v)), axis=-1).reshape(-1, 3)
+    normals = np.stack((np.sin(v) * np.cos(u), np.sin(v) * np.sin(u), np.cos(v) / .91), axis=-1).reshape(-1, 3)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    angle, radius = np.meshgrid(np.linspace(0, 2 * np.pi, 560, endpoint=False), np.linspace(1.25, 2.32, 130))
+    # Leave the Cassini division empty, so the rings read as distinct bands.
+    keep = (radius <= 1.86) | (radius >= 1.99)
+    ring_radius, ring_angle = radius[keep], angle[keep]
+    rings = np.stack((ring_radius * np.cos(ring_angle), ring_radius * np.sin(ring_angle), np.zeros_like(ring_radius)), axis=-1)
+    points = np.concatenate((planet, rings))
     light = np.array([-.35, -.55, 1.0])
     light /= np.linalg.norm(light)
     glyphs = np.array(list(".,:;!~=+*?%$#@"))
@@ -74,21 +81,29 @@ def main():
 
     for frame in range(FRAMES):
         phase = 2 * np.pi * frame / FRAMES
-        tilt = 1.10 + .19 * np.sin(phase)
-        spin = -.48 + .20 * np.cos(phase)
+        tilt = 1.27 + .05 * np.sin(phase)
+        spin = -.36 + .05 * np.cos(phase)
         ca, sa, cb, sb = np.cos(tilt), np.sin(tilt), np.cos(spin), np.sin(spin)
         rotate_x = np.array([[1, 0, 0], [0, ca, -sa], [0, sa, ca]])
         rotate_z = np.array([[cb, -sb, 0], [sb, cb, 0], [0, 0, 1]])
         rotation = rotate_z @ rotate_x
         surface = points @ rotation.T
         normal = normals @ rotation.T
-        perspective = 7.8 / (7.8 - surface[:, 2])
-        px = np.rint(columns / 2 + surface[:, 0] * perspective * 17.8).astype(int)
-        py = np.rint(rows / 2 - 2 + surface[:, 1] * perspective * 9.5).astype(int)
-        brightness = np.clip((normal @ light + .3) / 1.3, 0, 1)
+        perspective = 12 / (12 - surface[:, 2])
+        px = np.rint(columns / 2 + surface[:, 0] * perspective * 16.8).astype(int)
+        py = np.rint(rows / 2 - 1 + surface[:, 1] * perspective * 12.4).astype(int)
+        illumination = np.clip(normal @ light, 0, 1)
+        # Latitude bands and drifting cloud texture make the planet rotate.
+        clouds = .045 * np.sin(u.ravel() * 5 + phase * 2 + np.cos(v.ravel()) * 9)
+        bands = .09 * np.sin(np.cos(v.ravel()) * 33 + clouds * 3)
+        planet_shade = np.clip(.46 + .47 * (1 - illumination) + bands + clouds, .32, .97)
+        ring_shade = .18 + .17 * (.5 + .5 * np.sin(ring_radius * 92))
+        ring_shade += .05 * np.sin(ring_angle + phase)
+        ring_shade[ring_radius < 1.44] *= .6
+        brightness = np.concatenate((planet_shade, np.clip(ring_shade, .1, .8)))
         valid = (px >= 0) & (px < columns) & (py >= 0) & (py < rows)
         if not valid.all():
-            raise ValueError(f"Torus leaves the character grid in frame {frame}.")
+            raise ValueError(f"Saturn leaves the character grid in frame {frame}.")
         depth = np.full((rows, columns), -np.inf)
         shade = np.full((rows, columns), -1.0)
         for index in np.argsort(surface[:, 2]):
