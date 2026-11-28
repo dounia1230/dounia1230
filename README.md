@@ -11,7 +11,7 @@
 
 Turning documents and data into useful AI applications.
 
-[Portfolio](https://dounia-portfolio.vercel.app/) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dounia-ouakil) &nbsp; / &nbsp; [Email](mailto:contact.douniaouakil@gmail.com) &nbsp; / &nbsp; [CV](./assets/Dounia_Ouakil_CV.pdf)
+[Portfolio](https://dounia-portfolio.vercel.app/) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dounia-ouakil) &nbsp; / &nbsp; [Email](mailto:contact.douniaouakil@gmail.com)
 
 </div>
 
