@@ -1,71 +1,85 @@
 <div align="center">
-  <img src="./assets/pixel-cat.svg" width="720" alt="Animated pixel cat coding under a starry sky" />
 
-  <h1>Hi, I'm Dounia Ouakil ୨୧</h1>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ascii-hero-still.png" />
+  <img src="./assets/ascii-hero.gif" width="100%" alt="Dounia Ouakil — AI and Data Science. A rotating 3D ring rendered entirely in ASCII characters. Open to a six-month PFE internship from February 2027." />
+</picture>
 
-  <p>
-    <strong>AI & Data Science Engineering Student</strong><br />
-    turning curious ideas into useful intelligent systems, one tiny pixel at a time.
-  </p>
+# Dounia Ouakil
 
-  <p>
-    <a href="https://dounia-portfolio.vercel.app/"><img src="https://img.shields.io/badge/portfolio-visit-ffb7d5?style=for-the-badge&logo=vercel&logoColor=4a294f" alt="Portfolio" /></a>
-    <a href="https://linkedin.com/in/dounia-ouakil"><img src="https://img.shields.io/badge/linkedin-let's_connect-cbb7ff?style=for-the-badge&logo=linkedin&logoColor=352651" alt="LinkedIn" /></a>
-    <a href="https://github.com/dounia1230"><img src="https://img.shields.io/badge/github-follow-c5f3df?style=for-the-badge&logo=github&logoColor=213c36" alt="GitHub" /></a>
-  </p>
+**AI & Data Science Engineering Student · EMSI Casablanca**
+
+Building AI agents that connect documents, data, and business software.
+
+[Portfolio](https://dounia-portfolio.vercel.app/) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dounia-ouakil) &nbsp; / &nbsp; [Email](mailto:contact.douniaouakil@gmail.com) &nbsp; / &nbsp; [CV](./assets/Dounia_Ouakil_CV.pdf)
+
+**Seeking a 6-month end-of-studies internship (PFE) from February 2027**<br />
+AI integration · Agentic AI · Generative AI engineering
+
 </div>
 
 ---
 
-### `> about_me.exe`
+### `01 / About`
 
-```python
-dounia = {
-    "location": "Casablanca, Morocco",
-    "focus": ["Generative AI", "Data Engineering", "Machine Learning"],
-    "currently_exploring": ["AI Agents", "RAG", "Deep Learning"],
-    "favorite_tools": ["Python", "PyTorch", "LangGraph", "Kafka"],
-    "energy": "curious, rigorous, and always learning ✦",
-}
+I'm a final-year engineering student in **Artificial Intelligence & Data Science** at **EMSI Casablanca**. I work on LLM agents, multimodal retrieval, and AI integration with enterprise systems, from source documents to grounded answers and structured outputs.
+
+At **Soft7Art**, I built **AgentDesk**, a multimodal assistant for legal documents, using LangGraph, FastAPI, and PostgreSQL/pgvector. My experience also includes a health-app RAG chatbot at **DIGROW Group** and ERP development with **Microsoft Dynamics 365 Business Central** at **SA.GLOBAL**.
+
+```text
+documents + data
+       |
+       v
+  retrieve context  -->  reason with agents  -->  integrate with business tools
+       |                       |                            |
+  hybrid search         grounded answers             APIs / MCP / ERP
 ```
 
-### `> tiny_toolbox/`
+### `02 / Selected work`
+
+| Project | What I'm building |
+| :-- | :-- |
+| **[MAINTiDOC](https://github.com/dounia1230/MaintiDoc)** | Multimodal maintenance-document assistant with cited answers, image retrieval, LangGraph routing, and MCP tools. **Python · Qdrant · CLIP · LangGraph** |
+| **[OCR Information Extraction](https://github.com/dounia1230/ocr-information-extraction)** | Receipt images and PDFs to structured JSON, with preprocessing and field extraction. **Python · OCR · Streamlit** |
+| **[Real-Time Fraud Detection](https://github.com/dounia1230/real-time-fraud-detection-IEEE-CIS-)** | Fraud modeling on **590,540 IEEE-CIS transactions**, with a Kafka serving pipeline, SHAP explanations, and monitoring. **Kafka · XGBoost · SHAP** |
+| **[Moroccan Job Market Analysis](https://github.com/dounia1230/Jobs-Tracker)** | Automated job-posting collection and a Bronze / Silver / Gold pipeline feeding analytics dashboards. **Kafka · MinIO · PostgreSQL · Metabase** |
+
+### `03 / Toolbox`
+
+| Area | Technologies |
+| :-- | :-- |
+| **LLMs & agents** | LangGraph · LangChain · RAG · MCP · Ollama · guardrails & evaluation |
+| **Retrieval & documents** | Qdrant · pgvector · PostgreSQL · multimodal RAG · OpenCV |
+| **Enterprise & integration** | FastAPI · REST APIs · Docker · Dynamics 365 Business Central (AL) |
+| **Data & machine learning** | Python · SQL · PyTorch · Scikit-learn · XGBoost · Kafka · Spark/PySpark · MLflow |
+
+### `04 / Experience`
+
+| When | Where | Focus |
+| :-- | :-- | :-- |
+| **Jul–Sep 2026** | **Soft7Art** · AI Intern | AgentDesk: legal-document RAG, hybrid search, reranking, answer validation, and multimodal analysis. |
+| **May 2026** | **DIGROW Group** · AI & Full-Stack Intern | Sihati: health-app RAG chatbot with text and voice interactions, and appointment booking. |
+| **Jun 2025** | **SA.GLOBAL** · ERP Development Intern | Incident-management extension for Dynamics 365 Business Central, with AL tables, pages, workflows, and reports. |
+
+<details>
+<summary><strong>Certifications & languages</strong></summary>
+
+- **Oracle** — Fusion AI Agent Studio Foundations
+- **IBM** — Machine Learning with Python
+- **DeepLearning.AI** — Neural Networks and Deep Learning
+- **NVIDIA DLI** — Applications of AI for Anomaly Detection
+
+**Arabic** · Native &nbsp; / &nbsp; **French** · Fluent &nbsp; / &nbsp; **English** · Professional
+
+</details>
+
+### `05 / On GitHub`
+
+<a href="https://github.com/dounia1230?tab=overview"><img src="./assets/github-stats.svg" width="495" alt="Dounia's GitHub activity: contributions in the last year, stars, public repositories, pull requests, and issues. Refreshed daily from GitHub." /></a>
+
+---
 
 <div align="center">
-
-![Python](https://img.shields.io/badge/Python-6d5b98?style=flat-square&logo=python&logoColor=fff)
-![PyTorch](https://img.shields.io/badge/PyTorch-db6f8d?style=flat-square&logo=pytorch&logoColor=fff)
-![Scikit-learn](https://img.shields.io/badge/scikit--learn-e99a6c?style=flat-square&logo=scikitlearn&logoColor=fff)
-![FastAPI](https://img.shields.io/badge/FastAPI-59a58e?style=flat-square&logo=fastapi&logoColor=fff)
-![LangChain](https://img.shields.io/badge/LangChain-536f64?style=flat-square&logo=langchain&logoColor=fff)
-![Apache Kafka](https://img.shields.io/badge/Kafka-514763?style=flat-square&logo=apachekafka&logoColor=fff)
-![Apache Airflow](https://img.shields.io/badge/Airflow-6c8aa6?style=flat-square&logo=apacheairflow&logoColor=fff)
-![Apache Spark](https://img.shields.io/badge/Spark-cd7755?style=flat-square&logo=apachespark&logoColor=fff)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-657da0?style=flat-square&logo=postgresql&logoColor=fff)
-![Docker](https://img.shields.io/badge/Docker-658fb2?style=flat-square&logo=docker&logoColor=fff)
-![React](https://img.shields.io/badge/React-668e9e?style=flat-square&logo=react&logoColor=fff)
-![Git](https://img.shields.io/badge/Git-bb6d61?style=flat-square&logo=git&logoColor=fff)
-
-</div>
-
-### `> selected_projects/`
-
-| Project | What lives inside |
-|:--|:--|
-| [**SmartCampus-AI**](https://github.com/dounia1230/SmartCampus-AI) | An AI-centered project for a smarter campus experience. |
-| [**multi-agents-ML**](https://github.com/dounia1230/multi-agents-ML) | Multi-agent workflows for machine-learning tasks and automation. |
-| [**Agentic-BotAds**](https://github.com/dounia1230/Agentic-BotAds) | AI agents for campaign analysis, content generation, and ad compliance. |
-| [**wesad_stress_project**](https://github.com/dounia1230/wesad_stress_project) | Deep-learning experiments for stress recognition from wearable signals. |
-| [**real-time-fraud-detection**](https://github.com/dounia1230/real-time-fraud-detection-IEEE-CIS-) | A real-time fraud-detection pipeline built around streaming data and ML. |
-
-### `> github_stats/`
-
-<div align="center">
-  <a href="https://github.com/dounia1230?tab=overview"><img height="155" src="./assets/github-stats.svg" alt="Dounia's GitHub statistics, including contributions in the last year; refreshed daily from GitHub" /></a>
-  <img height="155" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dounia1230&layout=compact&hide_border=true&bg_color=0d1117&title_color=f4a6c4&text_color=c9d1d9" alt="Dounia's most used languages" />
-</div>
-
-<div align="center">
-  <br />
-  <sub>♡ thanks for visiting my little corner of GitHub ♡</sub>
+  <sub>Curious about the problem. Careful with the data. Intentional about the result.</sub><br />
+  <sub>Casablanca, Morocco &nbsp; / &nbsp; <a href="mailto:contact.douniaouakil@gmail.com">Let's build something useful.</a></sub>
 </div>

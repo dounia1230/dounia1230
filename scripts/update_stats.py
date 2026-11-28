@@ -77,7 +77,7 @@ def render(stats):
     for index, (label, value) in enumerate(stats):
         y = 65 + index * 25
         rows.append(
-            f'<circle cx="26" cy="{y - 5}" r="4" fill="#c4b5fd" />'
+            f'<circle cx="26" cy="{y - 5}" r="3" fill="#586746" />'
             f'<text x="42" y="{y}">{html.escape(label)}:</text>'
             f'<text x="440" y="{y}" text-anchor="end">{value:,}</text>'
         )
@@ -85,9 +85,9 @@ def render(stats):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
   <title id="title">Dounia Ouakil's GitHub Stats</title>
   <desc id="desc">{html.escape(description)}. Refreshed daily from GitHub.</desc>
-  <rect width="495" height="195" rx="6" fill="#0d1117" />
-  <style>text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #c9d1d9; }} .title {{ font-size: 18px; fill: #f4a6c4; }}</style>
-  <text x="20" y="30" class="title">Dounia Ouakil's GitHub Stats</text>
+  <rect width="495" height="195" rx="6" fill="#f4f1eb" />
+  <style>text {{ font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 400; fill: #232620; }} .title {{ font-size: 16px; font-weight: 600; fill: #586746; }}</style>
+  <text x="20" y="30" class="title">DO / GITHUB ACTIVITY</text>
   {''.join(rows)}
 </svg>
 '''
