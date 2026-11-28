@@ -42,7 +42,7 @@ I'm a final-year **Artificial Intelligence & Data Science** engineering student 
 
 ### `03 / Things I'm building`
 
-#### [MAINTiDOC](https://github.com/dounia1230/MaintiDoc) · Multimodal document assistant
+#### [Technical Document Intelligence](https://github.com/dounia1230/MaintiDoc) · Multimodal document assistant
 
 A maintenance-document assistant that brings text, figures, and technical questions into one retrieval workflow.
 
