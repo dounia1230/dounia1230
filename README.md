@@ -52,11 +52,13 @@ A maintenance-document assistant that brings text, figures, and technical questi
 
 `Python` `LangGraph` `Qdrant` `CLIP` `MCP`
 
-#### [OCR Information Extraction](https://github.com/dounia1230/ocr-information-extraction) · From receipts to JSON
+#### [Receipt Studio](https://github.com/dounia1230/ocr-information-extraction) · Receipt images to structured JSON
 
-Extracts company, date, address, and total fields from receipt images and scanned PDFs, with a Streamlit interface.
+Local receipt extraction through a Streamlit workspace and CLI. Compare a Regex baseline, TF-IDF + SVM, and an optional GPU LayoutLMv3 pipeline with Tesseract or PaddleOCR. Review company, date, address, and total fields, then export Pydantic-validated JSON.
 
-`Python` `OCR` `Image preprocessing` `Streamlit`
+Evaluated on **816 held-out SROIE and WildReceipt receipts**; PaddleOCR + LayoutLMv3 reaches **65.35% average field F1**.
+
+`Python` `LayoutLMv3` `PaddleOCR` `Tesseract` `Scikit-learn` `Pydantic` `Streamlit`
 
 #### [Real-Time Fraud Detection](https://github.com/dounia1230/real-time-fraud-detection-IEEE-CIS-) · Streaming meets ML
 
