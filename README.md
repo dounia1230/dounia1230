@@ -1,103 +1,75 @@
-<div align="center">
-
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ascii-hero-still.png" />
-  <img src="./assets/ascii-hero.gif" width="100%" alt="Dounia Ouakil — AI and Data Science. Animated ASCII Saturn with a shaded planet and tilted rings. AI agents, multimodal RAG, and MCP." />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/ascii-hero-dark.png" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ascii-hero-light.png" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ascii-hero-dark.gif" />
+  <img src="./assets/ascii-hero-light.gif" width="100%" alt="Dounia Ouakil, AI and Data Science engineering student at EMSI, Casablanca, Morocco. Beside the name, Saturn is drawn in animated text characters." />
 </picture>
 
-# Hi, I'm Dounia
+I'm a final-year engineering student in Artificial Intelligence & Data Science at EMSI Casablanca. I build LLM agents and RAG systems that work with real documents and connect to business software. I care about answers that cite their sources, outputs with a fixed structure, and measuring how well a system actually works.
 
-**AI & Data Science Engineering Student · EMSI Casablanca**
+More on my [portfolio](https://dounia-portfolio.vercel.app/). You can reach me on [LinkedIn](https://www.linkedin.com/in/dounia-ouakil) or by [email](mailto:contact.douniaouakil@gmail.com).
 
-Turning documents and data into useful AI applications.
+## Projects
 
-[Portfolio](https://dounia-portfolio.vercel.app/) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dounia-ouakil) &nbsp; / &nbsp; [Email](mailto:contact.douniaouakil@gmail.com)
+### [Technical Document Intelligence](https://github.com/dounia1230/MaintiDoc)
 
-</div>
+A local assistant for maintenance manuals. It answers technical questions with the files and pages it used, describes the manuals' figures with a local vision-language model, and finds a figure from a photo with CLIP. LangGraph routes each request to a document agent or a warranty agent, and an MCP server exposes indexing and document questions. It is a prototype; the repository separates what is built from what is planned.
 
----
+`Python` `LangGraph` `Qdrant` `BGE-M3` `CLIP` `Ollama` `MCP` `Streamlit`
 
-### `01 / A little about me`
+### [Receipt Studio](https://github.com/dounia1230/ocr-information-extraction)
 
-I'm a final-year **Artificial Intelligence & Data Science** engineering student at **EMSI Casablanca, Morocco**. I'm interested in how AI can work with real documents, connect to existing software, and help people get things done.
+Extracts company, date, address and total from receipt photos and scanned PDFs, locally, and exports Pydantic-validated JSON. It compares a Regex baseline, a TF-IDF + SVM classifier and an optional GPU LayoutLMv3 extractor, with Tesseract or PaddleOCR, through a Streamlit app or a CLI.
 
-- **Building with** LLM agents, multimodal RAG, OCR, and machine learning.
-- **Connecting** models, retrieval, APIs, and business tools into applications.
-- **Paying attention to** source citations, evaluation, and clear, structured outputs.
+| Pipeline | Average field F1 |
+| :-- | --: |
+| Tesseract + general SVM | 42.61% |
+| Tesseract + LayoutLMv3 | 44.77% |
+| PaddleOCR + LayoutLMv3 | **66.44%** |
 
-```text
-  understand the data  ->  build the system  ->  evaluate the result
-```
-
-### `02 / My toolkit`
-
-| Area | Technologies |
-| :-- | :-- |
-| **AI & agents** | Python · LangGraph · LangChain · MCP · Ollama · RAG |
-| **Search & documents** | Qdrant · pgvector · PostgreSQL · OpenCV · multimodal retrieval |
-| **Machine learning** | PyTorch · Scikit-learn · XGBoost · SHAP · MLflow |
-| **Data engineering** | SQL · Pandas · NumPy · Kafka · Spark/PySpark · MinIO · Metabase |
-| **APIs & integration** | FastAPI · REST APIs · Docker · Dynamics 365 Business Central (AL) |
-| **Everyday tools** | Git · GitHub · Linux |
-
-### `03 / Things I'm building`
-
-#### [Technical Document Intelligence](https://github.com/dounia1230/MaintiDoc) · Multimodal document assistant
-
-A maintenance-document assistant that brings text, figures, and technical questions into one retrieval workflow.
-
-- Answers with references to the source documents and pages.
-- Finds manual figures from an image and routes requests with LangGraph.
-- Exposes indexing and document questions through MCP tools.
-
-`Python` `LangGraph` `Qdrant` `CLIP` `MCP`
-
-#### [Receipt Studio](https://github.com/dounia1230/ocr-information-extraction) · Receipt images to structured JSON
-
-Local receipt extraction through a Streamlit workspace and CLI. Compare a Regex baseline, TF-IDF + SVM, and an optional GPU LayoutLMv3 pipeline with Tesseract or PaddleOCR. Review company, date, address, and total fields, then export Pydantic-validated JSON.
-
-Evaluated on **816 held-out SROIE and WildReceipt receipts**; PaddleOCR + LayoutLMv3 reaches **65.35% average field F1**.
+Measured on the same 816 held-out receipts (344 SROIE, 472 WildReceipt).
 
 `Python` `LayoutLMv3` `PaddleOCR` `Tesseract` `Scikit-learn` `Pydantic` `Streamlit`
 
-#### [Real-Time Fraud Detection](https://github.com/dounia1230/real-time-fraud-detection-IEEE-CIS-) · Streaming meets ML
+### [Real-time fraud detection](https://github.com/dounia1230/real-time-fraud-detection-IEEE-CIS-)
 
-A machine-learning pipeline for **590,540 IEEE-CIS transactions**, with class-imbalance handling, SHAP explanations, and an optional Kafka / API / dashboard serving stack.
+Fraud modelling on 590,540 IEEE-CIS transactions, with class-imbalance handling and SHAP explanations. An optional serving stack connects Kafka, FastAPI and Streamlit.
 
-`Python` `Kafka` `XGBoost` `SHAP` `FastAPI`
+`Python` `Kafka` `XGBoost` `SHAP` `FastAPI` `Streamlit`
 
-#### [Moroccan Job Market Analysis](https://github.com/dounia1230/Jobs-Tracker) · Data into insights
+### [Moroccan job market](https://github.com/dounia1230/Jobs-Tracker)
 
-Automated job-posting collection and a **Bronze → Silver → Gold** pipeline feeding dashboards for job-market analysis.
+Automated job-posting collection and a Bronze, Silver and Gold data pipeline, orchestrated with Airflow and feeding Metabase dashboards.
 
-`Python` `Kafka` `MinIO` `PostgreSQL` `Metabase`
+`Python` `Kafka` `Airflow` `MinIO` `PostgreSQL` `Metabase`
 
-<div align="right">
-  <a href="https://github.com/dounia1230?tab=repositories">Explore my repositories →</a>
-</div>
+The rest of my work is in [my repositories](https://github.com/dounia1230?tab=repositories).
 
-### `04 / Certifications`
+## Tools
 
-- **Oracle** — Fusion AI Agent Studio Foundations
-- **IBM** — Machine Learning with Python
-- **DeepLearning.AI** — Neural Networks and Deep Learning
-- **NVIDIA DLI** — Applications of AI for Anomaly Detection
+| Area | Tools |
+| :-- | :-- |
+| LLMs & agents | RAG (text and multimodal), LangGraph, LangChain, MCP, Qdrant, pgvector, Ollama, llama.cpp, NLP, Transformers |
+| Programming & data | Python, SQL, Java, Pandas, NumPy, FastAPI, REST APIs, Docker |
+| Machine learning & vision | PyTorch, Scikit-learn, XGBoost, YOLO, OpenCV, SHAP, MLflow |
+| Enterprise & tools | Dynamics 365 Business Central (AL), Oracle Fusion AI Agent Studio, Flutter, Git, GitHub, Linux |
 
-### `05 / Current focus`
+## Certifications
 
-- Combining text and image retrieval in document assistants.
-- Connecting agent workflows to applications through **MCP** and **REST APIs**.
-- Evaluating retrieval, extracted fields, and generated answers.
-- Building stronger foundations in AI integration and data engineering.
+| Issuer | Certification |
+| :-- | :-- |
+| Oracle | Fusion AI Agent Studio Foundations |
+| IBM | Machine Learning with Python |
+| DeepLearning.AI | Neural Networks and Deep Learning |
+| NVIDIA DLI | Applications of AI for Anomaly Detection |
 
-### `06 / GitHub activity`
+## Activity
 
-<a href="https://github.com/dounia1230?tab=overview"><img src="./assets/github-stats.svg" width="495" alt="Dounia's GitHub activity: contributions in the last year, stars, public repositories, pull requests, and issues. Refreshed daily from GitHub." /></a>
+<a href="https://github.com/dounia1230?tab=overview">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg" />
+    <img src="./assets/github-stats.svg" width="495" alt="Dounia's GitHub activity: contributions in the last year, stars, public repositories, pull requests and issues. Refreshed daily from GitHub." />
+  </picture>
+</a>
 
----
-
-<div align="center">
-  <strong>Let's talk AI, data, and ideas worth building.</strong><br />
-  <a href="mailto:contact.douniaouakil@gmail.com">Email</a> &nbsp; / &nbsp; <a href="https://www.linkedin.com/in/dounia-ouakil">LinkedIn</a> &nbsp; / &nbsp; <a href="https://dounia-portfolio.vercel.app/">Portfolio</a><br /><br />
-  <sub>Casablanca, Morocco &nbsp; / &nbsp; Arabic · French · English</sub>
-</div>
+I live in Casablanca, Morocco, and speak Arabic, French and English.

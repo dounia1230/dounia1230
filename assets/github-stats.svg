@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
-  <title id="title">Dounia Ouakil's GitHub Stats</title>
-  <desc id="desc">Contributions (last year): 84; Stars earned: 1; Public repositories: 19; Public pull requests: 0; Public issues: 0. Refreshed daily from GitHub.</desc>
-  <rect width="495" height="195" rx="6" fill="#f4f1eb" />
-  <style>text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 400; fill: #232620; } .title { font-size: 16px; font-weight: 600; fill: #586746; }</style>
-  <text x="20" y="30" class="title">DO / GITHUB ACTIVITY</text>
-  <circle cx="26" cy="60" r="3" fill="#586746" /><text x="42" y="65">Contributions (last year):</text><text x="440" y="65" text-anchor="end">84</text><circle cx="26" cy="85" r="3" fill="#586746" /><text x="42" y="90">Stars earned:</text><text x="440" y="90" text-anchor="end">1</text><circle cx="26" cy="110" r="3" fill="#586746" /><text x="42" y="115">Public repositories:</text><text x="440" y="115" text-anchor="end">19</text><circle cx="26" cy="135" r="3" fill="#586746" /><text x="42" y="140">Public pull requests:</text><text x="440" y="140" text-anchor="end">0</text><circle cx="26" cy="160" r="3" fill="#586746" /><text x="42" y="165">Public issues:</text><text x="440" y="165" text-anchor="end">0</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-labelledby="title desc">
+  <title id="title">Dounia Ouakil's GitHub activity</title>
+  <desc id="desc">Contributions (last year): 91; Stars earned: 1; Public repositories: 19; Public pull requests: 0; Public issues: 0. Refreshed daily from GitHub.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: #000000; }
+    .title { font-size: 16px; font-weight: 600; }
+    .value { font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; }
+    .rule { stroke: #595959; stroke-width: 1; stroke-opacity: .35; }
+  </style>
+  <rect x=".5" y=".5" width="494" height="204" fill="#ffffff" stroke="#000000" />
+  <text x="20" y="34" class="title">GitHub activity</text>
+  <line x1="0" x2="495" y1="50.5" y2="50.5" stroke="#000000" />
+  <text x="20" y="76">Contributions (last year)</text><text x="475" y="76" text-anchor="end" class="value">91</text><line x1="20" x2="475" y1="85.5" y2="85.5" class="rule" /><text x="20" y="102">Stars earned</text><text x="475" y="102" text-anchor="end" class="value">1</text><line x1="20" x2="475" y1="111.5" y2="111.5" class="rule" /><text x="20" y="128">Public repositories</text><text x="475" y="128" text-anchor="end" class="value">19</text><line x1="20" x2="475" y1="137.5" y2="137.5" class="rule" /><text x="20" y="154">Public pull requests</text><text x="475" y="154" text-anchor="end" class="value">0</text><line x1="20" x2="475" y1="163.5" y2="163.5" class="rule" /><text x="20" y="180">Public issues</text><text x="475" y="180" text-anchor="end" class="value">0</text>
 </svg>

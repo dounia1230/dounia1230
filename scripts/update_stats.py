@@ -72,22 +72,37 @@ def get_stats():
     ]
 
 
-def render(stats):
+THEMES = {
+    # Same tokens as the portfolio and the banner: ink, paper, muted text.
+    "light": {"ink": "#000000", "paper": "#ffffff", "muted": "#595959"},
+    "dark": {"ink": "#ffffff", "paper": "#000000", "muted": "#a6a6a6"},
+}
+
+
+def render(stats, theme):
+    colors = THEMES[theme]
     rows = []
     for index, (label, value) in enumerate(stats):
-        y = 65 + index * 25
+        y = 76 + index * 26
         rows.append(
-            f'<circle cx="26" cy="{y - 5}" r="3" fill="#586746" />'
-            f'<text x="42" y="{y}">{html.escape(label)}:</text>'
-            f'<text x="440" y="{y}" text-anchor="end">{value:,}</text>'
+            f'<text x="20" y="{y}">{html.escape(label)}</text>'
+            f'<text x="475" y="{y}" text-anchor="end" class="value">{value:,}</text>'
         )
+        if index < len(stats) - 1:
+            rows.append(f'<line x1="20" x2="475" y1="{y + 9.5}" y2="{y + 9.5}" class="rule" />')
     description = "; ".join(f"{label}: {value:,}" for label, value in stats)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
-  <title id="title">Dounia Ouakil's GitHub Stats</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-labelledby="title desc">
+  <title id="title">Dounia Ouakil's GitHub activity</title>
   <desc id="desc">{html.escape(description)}. Refreshed daily from GitHub.</desc>
-  <rect width="495" height="195" rx="6" fill="#f4f1eb" />
-  <style>text {{ font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 400; fill: #232620; }} .title {{ font-size: 16px; font-weight: 600; fill: #586746; }}</style>
-  <text x="20" y="30" class="title">DO / GITHUB ACTIVITY</text>
+  <style>
+    text {{ font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: {colors["ink"]}; }}
+    .title {{ font-size: 16px; font-weight: 600; }}
+    .value {{ font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; }}
+    .rule {{ stroke: {colors["muted"]}; stroke-width: 1; stroke-opacity: .35; }}
+  </style>
+  <rect x=".5" y=".5" width="494" height="204" fill="{colors["paper"]}" stroke="{colors["ink"]}" />
+  <text x="20" y="34" class="title">GitHub activity</text>
+  <line x1="0" x2="495" y1="50.5" y2="50.5" stroke="{colors["ink"]}" />
   {''.join(rows)}
 </svg>
 '''
@@ -95,7 +110,8 @@ def render(stats):
 
 if __name__ == "__main__":
     stats = get_stats()
-    card = render(stats)
-    (ROOT / "assets" / "github-stats.svg").write_text(card, encoding="utf-8")
+    for theme in THEMES:
+        suffix = "" if theme == "light" else f"-{theme}"
+        (ROOT / "assets" / f"github-stats{suffix}.svg").write_text(render(stats, theme), encoding="utf-8")
     for label, value in stats:
         print(f"{label}: {value:,}")
